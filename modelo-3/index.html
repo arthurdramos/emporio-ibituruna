@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Empório Ibituruna · Seu mercadinho na Ibituruna</title>
+<meta name="description" content="Empório Ibituruna: mercearia, defumados artesanais, conservas, lembranças do Pico da Ibituruna e lanches. Ao lado da Pousada da Serra, em Governador Valadares (MG). Entregamos na Ibituruna.">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FBF8F2;--ink:#22231F;--cinza:#6A675E;--oliva:#4A5634;--terra:#B4622D;--linha:#E6DFD1;--soft:#F2ECE1;--raio:16px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;line-height:1.05}
+  h1 em,h2 em{color:var(--terra)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  section{padding:90px 0}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--oliva)}
+  h2{font-size:clamp(2.1rem,4.6vw,3.3rem);margin:10px 0 14px}
+  .sub{color:var(--cinza);max-width:580px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-terra{background:var(--terra);color:#fff}
+  .btn-ink{background:var(--ink);color:#fff}
+  .btn-linha{border:1.5px solid var(--ink)}
+  .btn svg{width:20px;height:20px;fill:currentColor}
+
+  /* topo */
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;border-bottom:1px solid var(--linha)}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .marca img{width:52px;height:52px}
+  .marca div{line-height:1.15}
+  .marca b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem;display:block}
+  .marca small{color:var(--cinza);font-size:.78rem}
+  .menu{display:flex;gap:30px;font-weight:500;font-size:.95rem}
+  .menu a{text-decoration:none;color:var(--cinza)}.menu a:hover{color:var(--ink)}
+  @media(max-width:900px){.menu,.topo .btn{display:none}}
+
+  /* hero */
+  .hero{padding:50px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(3rem,7vw,5.4rem);margin:16px 0 22px}
+  .hero p{font-size:1.12rem;color:var(--cinza);max-width:500px;margin-bottom:30px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;padding-top:26px;border-top:1px solid var(--linha);font-size:.93rem}
+  .meta b{display:block;font-size:1rem}
+  .meta span{color:var(--cinza)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#a39d8f;margin-right:6px}
+  .aberto .dot{background:#3f9b4f;box-shadow:0 0 0 4px rgba(63,155,79,.18)}
+  .hero-foto{position:relative}
+  .hero-foto img.principal{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px var(--raio) var(--raio)}
+  .hero-foto .mini{position:absolute;left:-40px;bottom:40px;width:42%;aspect-ratio:1;object-fit:cover;border-radius:var(--raio);border:6px solid var(--bg)}
+  .hero-foto .logo{position:absolute;right:-14px;top:30px;width:110px;height:110px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.18))}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero-foto .mini{left:-8px}.hero-foto .logo{right:6px;width:90px;height:90px}}
+
+  /* passos */
+  .passos{background:var(--oliva);color:#F3EEE2;padding:56px 0}
+  .passos .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+  .passo{display:flex;gap:16px;align-items:flex-start}
+  .passo b{font-family:'DM Serif Display',serif;font-size:2.4rem;line-height:1;color:#E3B36A}
+  .passo h3{font-size:1.35rem;margin-bottom:4px}
+  .passo p{color:#CFD3C2;font-size:.95rem}
+  @media(max-width:820px){.passos .wrap{grid-template-columns:1fr}}
+
+  /* seções numeradas */
+  .bloco{display:grid;grid-template-columns:320px 1fr;gap:50px;padding:50px 0;border-top:1px solid var(--linha)}
+  .bloco:first-of-type{border-top:0}
+  .bloco .n{font-family:'DM Serif Display',serif;font-size:4.2rem;color:var(--terra);line-height:1}
+  .bloco h3{font-size:2rem;margin:8px 0 10px}
+  .bloco p{color:var(--cinza);margin-bottom:16px}
+  .itens{list-style:none;display:grid;gap:6px;font-size:.96rem}
+  .itens li::before{content:"—";color:var(--terra);margin-right:8px}
+  .fotos{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+  .fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--raio);scroll-snap-align:start}
+  .bloco .selo{display:inline-block;background:var(--soft);border:1px solid var(--linha);border-radius:999px;padding:4px 12px;font-size:.8rem;font-weight:700;color:var(--oliva);margin-top:6px}
+  @media(max-width:860px){.bloco{grid-template-columns:1fr;gap:22px}.fotos{grid-auto-columns:70%}}
+
+  /* delivery */
+  .delivery .card{background:var(--terra);color:#fff;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+  .delivery .card div{padding:56px}
+  .delivery .card .kicker{color:#FBD9B5}
+  .delivery .card p{color:#F7E3D2;margin-bottom:28px;max-width:440px}
+  .delivery .card img{width:100%;height:100%;object-fit:cover;min-height:360px}
+  .btn-branco{background:#fff;color:var(--terra)}
+  @media(max-width:820px){.delivery .card{grid-template-columns:1fr}.delivery .card div{padding:36px 28px}}
+
+  /* visite */
+  .visite-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .tabela{width:100%;border-collapse:collapse}
+  .tabela td{padding:14px 0;border-bottom:1px solid var(--linha);font-size:1.02rem}
+  .tabela td:last-child{text-align:right;font-weight:600}
+  .tabela tr.hoje td{color:var(--terra);font-weight:700}
+  .tabela tr.fechado td:last-child{color:#a39d8f;font-weight:500}
+  .aviso{margin-top:18px;background:var(--soft);border-radius:12px;padding:14px 16px;font-size:.92rem;color:var(--cinza)}
+  .pag{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .pag span{border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:600;background:#fff}
+  .mapa{border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);min-height:420px}
+  .mapa iframe{width:100%;height:100%;min-height:420px;border:0;display:block}
+  @media(max-width:860px){.visite-grid{grid-template-columns:1fr}}
+
+  /* sobre */
+  .sobre{background:var(--soft)}
+  .sobre .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+  .sobre img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--raio)}
+  .sobre p{color:var(--cinza);margin-bottom:14px;font-size:1.05rem}
+  @media(max-width:820px){.sobre .wrap{grid-template-columns:1fr}}
+
+  footer{padding:44px 0 110px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--cinza);font-size:.9rem}
+  footer img{width:64px}
+  footer a{color:var(--ink)}
+  @media(min-width:861px){footer{padding-bottom:44px}}
+
+  /* barra fixa no celular */
+  .barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;grid-template-columns:1.4fr 1fr;gap:8px;background:rgba(34,35,31,.96);border-radius:18px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .barra a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 10px;border-radius:12px;font-weight:700;font-size:.95rem;text-decoration:none;color:#fff}
+  .barra a:first-child{background:#25D366;color:#123}
+  .barra svg{width:18px;height:18px;fill:currentColor}
+  @media(max-width:860px){.barra{display:grid}}
+  .zap-flutuante{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:30}
+  .zap-flutuante svg{width:30px;height:30px;fill:#fff}
+  @media(max-width:860px){.zap-flutuante{display:none}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="../img/logo.png" alt=""><div><b>Empório Ibituruna</b><small>Lembranças · Lanches · Conveniência</small></div></a>
+    <nav class="menu"><a href="#produtos">Produtos</a><a href="#delivery">Delivery Ibituruna</a><a href="#sobre">Quem somos</a><a href="#visite">Horários</a></nav>
+    <a class="btn btn-ink zap" href="#" data-msg="Olá! Vim pelo site e quero fazer um pedido.">Fazer pedido</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Ao lado da Pousada da Serra · Ibituruna</span>
+      <h1>Seu mercadinho <em>na serra</em>.</h1>
+      <p>Do café da manhã ao churrasco, dos defumados artesanais às lembranças do Pico. Passe aqui ou peça pelo WhatsApp: entregamos na Ibituruna.</p>
+      <div class="ctas">
+        <a class="btn btn-terra zap" href="#" data-msg="Olá! Vim pelo site e quero fazer um pedido."><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>Pedir no WhatsApp</a>
+        <a class="btn btn-linha" href="#visite">Como chegar</a>
+      </div>
+      <div class="meta">
+        <div id="status"><b><span class="dot"></span><span>Horários</span></b><span id="status-sub">Seg, Qui a Dom</span></div>
+        <div><b>Entrega</b><span>Na Ibituruna</span></div>
+        <div><b>Pagamento</b><span>Cartão, Pix e dinheiro</span></div>
+      </div>
+    </div>
+    <div class="hero-foto">
+      <img class="principal" src="../img/bancada.jpg" alt="Bancada do Empório Ibituruna com frutas, ovos e mercearia">
+      <img class="mini" src="../img/linguica.jpg" alt="Linguiça defumada artesanal">
+      <img class="logo" src="../img/logo.png" alt="Logo do Empório Ibituruna">
+    </div>
+  </div>
+</section>
+
+<div class="passos">
+  <div class="wrap">
+    <div class="passo"><b>1</b><div><h3>Escolha</h3><p>Passe no empório ou veja as novidades no nosso Instagram.</p></div></div>
+    <div class="passo"><b>2</b><div><h3>Chame no WhatsApp</h3><p>Mande sua lista ou tire dúvidas sobre os produtos.</p></div></div>
+    <div class="passo"><b>3</b><div><h3>Receba ou retire</h3><p>Entregamos na Ibituruna, ou é só buscar aqui ao lado da pousada.</p></div></div>
+  </div>
+</div>
+
+<section id="produtos">
+  <div class="wrap">
+    <span class="kicker">O que você encontra</span>
+    <h2>Um pouco de tudo, <em>e o melhor da região</em></h2>
+    <p class="sub">Tem o básico para a sua estadia e produtos que você só encontra por aqui.</p>
+
+    <div class="bloco" style="margin-top:30px">
+      <div><span class="n">01</span><h3>Mercearia e conveniência</h3><p>Para não precisar descer a serra.</p><ul class="itens"><li>Café, leite e laticínios</li><li>Frutas, legumes e ovos</li><li>Biscoitos, doces e enlatados</li><li>Higiene e limpeza</li></ul></div>
+      <div class="fotos"><img src="../img/gondola.jpg" alt="Mercearia" loading="lazy"><img src="../img/ovos.jpg" alt="Ovos" loading="lazy"><img src="../img/tomates.jpg" alt="Tomates" loading="lazy"><img src="../img/bananas.jpg" alt="Bananas" loading="lazy"></div>
+    </div>
+
+    <div class="bloco">
+      <div><span class="n">02</span><h3>Defumados artesanais</h3><span class="selo">Ibituruna Defumados</span><p style="margin-top:12px">Defumados artesanalmente e embalados a vácuo, com sabor intenso.</p><ul class="itens"><li>Linguiça</li><li>Bacon</li><li>Lombinho</li></ul></div>
+      <div class="fotos"><img src="../img/defumador.jpg" alt="Linguiças no defumador" loading="lazy"><img src="../img/bacon.jpg" alt="Bacon" loading="lazy"><img src="../img/lombinho.jpg" alt="Lombinho" loading="lazy"><img src="../img/linguica-vacuo.jpg" alt="Linguiças embaladas" loading="lazy"></div>
+    </div>
+
+    <div class="bloco">
+      <div><span class="n">03</span><h3>Sabores da região</h3><p>Artesanais para provar aqui e levar na mala.</p><ul class="itens"><li>Banana chips</li><li>Pimentas e conservas</li><li>Temperos</li><li>Queijos</li></ul></div>
+      <div class="fotos"><img src="../img/banana-chips.jpg" alt="Banana chips" loading="lazy"><img src="../img/pimentas.jpg" alt="Pimentas em conserva" loading="lazy"><img src="../img/conservas.jpg" alt="Conservas" loading="lazy"><img src="../img/queijo.jpg" alt="Queijos" loading="lazy"></div>
+    </div>
+
+    <div class="bloco">
+      <div><span class="n">04</span><h3>Lembranças do Pico</h3><p>Feitas com carinho, inspiradas na nossa terra.</p><ul class="itens"><li>Mini parapentes</li><li>Chaveiros</li><li>Ímãs com paisagens do Pico</li></ul></div>
+      <div class="fotos"><img src="../img/lembrancas.jpg" alt="Lembranças do Pico da Ibituruna" loading="lazy" style="aspect-ratio:1;max-width:440px"></div>
+    </div>
+
+    <div class="bloco">
+      <div><span class="n">05</span><h3>Bebidas</h3><p>Geladas para o fim de tarde na serra.</p><ul class="itens"><li>Cervejas</li><li>Refrigerantes e água</li><li>Vinhos</li></ul></div>
+      <div class="fotos"><img src="../img/cerveja.jpg" alt="Cervejas" loading="lazy"><img src="../img/bebidas.jpg" alt="Geladeira de bebidas" loading="lazy"><img src="../img/vinhos.jpg" alt="Vinhos" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="delivery" id="delivery" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <div>
+        <span class="kicker">Bateu a fome?</span>
+        <h2>Delivery Ibituruna</h2>
+        <p>Hambúrgueres artesanais e pães com linguiça, preparados na hora com ingredientes frescos. Funciona junto com o empório.</p>
+        <!-- TODO: trocar pelo link do Delivery Ibituruna (Instagram ou site próprio) -->
+        <a class="btn btn-branco zap" href="#" data-msg="Olá! Quero conhecer o cardápio do Delivery Ibituruna.">Ver o cardápio</a>
+      </div>
+      <img src="../img/burger-3.jpg" alt="Hambúrguer artesanal do Delivery Ibituruna" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <img src="../img/cesta.jpg" alt="Produtos do Empório Ibituruna" loading="lazy">
+    <div>
+      <span class="kicker">Quem somos</span>
+      <h2>Desde julho de 2026 <em>ao lado da pousada</em></h2>
+      <p>O Empório Ibituruna nasceu para que hóspedes, turistas e moradores da Ibituruna tenham o essencial por perto, sem precisar descer a serra.</p>
+      <p>Juntamos conveniência do dia a dia, produtos selecionados, defumados artesanais e lembranças do Pico em um só lugar. Sempre à sua disposição.</p>
+      <a class="btn btn-linha" href="https://www.instagram.com/emporioibituruna.gv/" target="_blank" rel="noopener">@emporioibituruna.gv</a>
+    </div>
+  </div>
+</section>
+
+<section id="visite">
+  <div class="wrap">
+    <span class="kicker">Visite</span>
+    <h2>Horários e endereço</h2>
+    <div class="visite-grid">
+      <div>
+        <table class="tabela" id="tabela"></table>
+        <p class="aviso">🌧️ Em dias de chuva forte e feriados o horário pode mudar. Na dúvida, chame no WhatsApp antes de vir.</p>
+        <div class="pag"><span>Crédito</span><span>Débito</span><span>Pix</span><span>Dinheiro</span></div>
+        <p style="margin-top:22px;font-weight:600">📍 Ao lado da Pousada da Serra · Ibituruna, Governador Valadares – MG</p>
+      </div>
+      <div class="mapa">
+        <!-- TODO: confirmar o ponto exato no Google Maps -->
+        <iframe src="https://www.google.com/maps?q=Pousada+da+Serra+Ibituruna+Governador+Valadares&output=embed" loading="lazy" title="Mapa do Empório Ibituruna"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="../img/logo.png" alt="Empório Ibituruna">
+    <span>© 2026 Empório Ibituruna · <a class="zap" href="#" data-msg="Olá!">(33) 99709-2035</a> · <a href="https://www.instagram.com/emporioibituruna.gv/" target="_blank" rel="noopener">Instagram</a></span>
+    <span>Site feito por <a href="https://acenou.com.br" target="_blank" rel="noopener">Acenou</a></span>
+  </div>
+</footer>
+
+<nav class="barra">
+  <a class="zap" href="#" data-msg="Olá! Vim pelo site e quero fazer um pedido."><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>Pedir no WhatsApp</a>
+  <a href="#visite">📍 Como chegar</a>
+</nav>
+<a class="zap-flutuante zap" href="#" data-msg="Olá! Vim pelo site e quero fazer um pedido." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg></a>
+
+<script>
+  const WHATSAPP = '5533997092035';
+  document.querySelectorAll('.zap').forEach(a => { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(a.dataset.msg || 'Olá!'); a.target = '_blank'; a.rel = 'noopener'; });
+
+  const HORAS = {0:[9,20],1:[14,20],2:null,3:null,4:[14,20],5:[14,21],6:[9,21]};
+  const NOMES = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const agora = (() => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value])); return {dia:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), hora:(+p.hour%24)+(+p.minute)/60}; })();
+  document.getElementById('tabela').innerHTML = [1,2,3,4,5,6,0].map(d => `<tr class="${d===agora.dia?'hoje':''} ${HORAS[d]?'':'fechado'}"><td>${NOMES[d]}${d===agora.dia?' · hoje':''}</td><td>${HORAS[d]?HORAS[d][0]+'h às '+HORAS[d][1]+'h':'Fechado'}</td></tr>`).join('');
+  (() => { const h = HORAS[agora.dia], el = document.getElementById('status'), t = el.querySelector('b span:last-child'), s = document.getElementById('status-sub');
+    if (h && agora.hora >= h[0] && agora.hora < h[1]) { el.classList.add('aberto'); t.textContent = 'Aberto agora'; s.textContent = `Até as ${h[1]}h`; return; }
+    for (let i = 0; i < 7; i++) { const d = (agora.dia + i) % 7, x = HORAS[d]; if (!x) continue; if (i === 0 && agora.hora >= x[0]) continue;
+      t.textContent = 'Fechado agora'; s.textContent = `Abre ${i===0?'hoje':i===1?'amanhã':NOMES[d].toLowerCase()} às ${x[0]}h`; return; } })();
+</script>
+</body>
+</html>
