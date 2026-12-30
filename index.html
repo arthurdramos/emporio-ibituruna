@@ -13,6 +13,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800&text=Acenou&display=swap" rel="stylesheet">
 <style>
   :root{--papel:#F2EBDD;--papel2:#E8DDC8;--oliva:#3D4A2C;--oliva-esc:#2B3520;--terra:#A55D2A;--sol:#D89B3A;--tinta:#2E2A22;--cinza:#6B6457;--linha:#D9CDB6;--raio:14px}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -149,6 +150,16 @@
   footer .redes a{text-decoration:none;color:#fff}
   footer small{color:#BDB49F;font-size:.82rem}
   footer small a{color:#fff}
+  /* crédito: logo da Acenou, as cores se invertem ao passar o mouse */
+  .cred{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .por{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 8px}
+  footer a.acenou{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:800 1.2rem/1.15 Poppins,system-ui,sans-serif;color:#fff;text-decoration:none;transition:color .2s}
+  .acenou b{font-weight:800;color:#ff6b3d;transition:color .2s}
+  footer a.acenou:hover,footer a.acenou:focus-visible{color:#ff6b3d}
+  .acenou:hover b,.acenou:focus-visible b{color:#fff}
+  .mao{display:inline-block;transform-origin:70% 80%}
+  @media(prefers-reduced-motion:no-preference){.mao{animation:acenar 2.4s ease-in-out infinite}}
+  @keyframes acenar{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
 
   .zap-flutuante{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:30}
   .zap-flutuante svg{width:30px;height:30px;fill:#fff}
@@ -321,7 +332,7 @@
       <a class="zap" href="#" data-msg="Olá! Vim pelo site do Empório.">WhatsApp (33) 99709-2035</a>
       <a href="https://www.instagram.com/emporioibituruna.gv/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <small>© Empório Ibituruna · Site feito por <a href="https://acenou.com.br" target="_blank" rel="noopener">Acenou</a></small>
+    <small class="cred"><span>© Empório Ibituruna</span><span class="por">Site feito por <a class="acenou" href="https://acenou.com.br" target="_blank" rel="noopener" aria-label="Acenou"><span class="mao" aria-hidden="true">👋</span><span>Acen<b>ou</b></span></a></span></small>
   </div>
 </footer>
 
