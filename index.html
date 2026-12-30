@@ -96,7 +96,12 @@
   @media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}}
 
   /* lembranças */
-  .lembr img{border-radius:var(--raio);width:100%;aspect-ratio:1;object-fit:cover}
+  .lembr .tile{display:flex;flex-direction:column;background:#FBF7EF;border:1px solid var(--linha)}
+  .lembr .tile img{aspect-ratio:1;height:auto}
+  .lembr .tile span{position:static;background:none;flex:1;display:grid;place-items:center;padding:12px 8px}
+  .lembr-fim{margin-top:30px}
+  .lembr-fim p{color:var(--cinza);font-size:.96rem;margin-bottom:18px}
+  @media(max-width:900px){.lembr .tiles{grid-template-columns:1fr 1fr}}
 
   /* delivery */
   .delivery{background:var(--oliva-esc);color:#EFE7D6}
@@ -228,14 +233,26 @@
 </section>
 
 <section class="lembr" id="lembrancas" style="padding-top:0">
-  <div class="wrap split">
-    <div>
-      <div class="sobre-titulo" style="justify-content:flex-start">Lembranças</div>
-      <h2>Leve o Pico da Ibituruna <span class="acento">pra casa</span></h2>
-      <p style="color:var(--cinza)">Pequenos detalhes inspirados na nossa terra, perfeitos para presentear ou guardar a memória do voo.</p>
-      <ul class="lista"><li>Mini parapentes para decorar</li><li>Chaveiros</li><li>Ímãs com paisagens do Pico</li></ul>
-    </div>
-    <img src="img/lembrancas.jpg" alt="Lembranças do Pico da Ibituruna: mini parapentes, chaveiros e ímãs" loading="lazy">
+  <div class="wrap centro">
+    <div class="sobre-titulo">Lembranças</div>
+    <h2>Leve o Pico da Ibituruna <span class="acento">pra casa</span></h2>
+    <p class="sub">Peças artesanais para presentear ou guardar a memória do voo.</p>
+  </div>
+  <div class="wrap tiles">
+    <div class="tile"><img src="img/lemb-parapente.jpg" alt="Mini parapente artesanal com a vista do Pico da Ibituruna" width="720" height="720" loading="lazy"><span>Mini parapentes</span></div>
+    <div class="tile"><img src="img/lemb-imas-pico.jpg" alt="Ímãs do Pico da Ibituruna com parapentes e asas-deltas" width="720" height="720" loading="lazy"><span>Ímãs do Pico</span></div>
+    <div class="tile"><img src="img/lemb-kit-banheiro.jpg" alt="Kit de banheiro pintado à mão com o Pico da Ibituruna" width="720" height="720" loading="lazy"><span>Kits para banheiro</span></div>
+    <div class="tile"><img src="img/lemb-caneca-personalizada.jpg" alt="Caneca azul com personagem personalizado em relevo" width="720" height="720" loading="lazy"><span>Canecas personalizadas</span></div>
+    <div class="tile"><img src="img/lemb-imas-et.jpg" alt="Ímãs artesanais com ETs e discos voadores" width="720" height="720" loading="lazy"><span>Ímãs de ET</span></div>
+    <div class="tile"><img src="img/lemb-presepio.jpg" alt="Presépio artesanal com anjo, reis magos e animais" width="720" height="720" loading="lazy"><span>Presépios</span></div>
+    <div class="tile"><img src="img/lemb-tercos.jpg" alt="Terços de pérolas com nome na cruz" width="720" height="720" loading="lazy"><span>Terços com nome</span></div>
+    <div class="tile"><img src="img/lemb-canecas-cursos.jpg" alt="Canecas brancas pintadas com símbolos de cursos" width="720" height="720" loading="lazy"><span>Canecas de cursos</span></div>
+    <div class="tile"><img src="img/lemb-topo-bolo.jpg" alt="Topo de bolo infantil com tema de fazendinha" width="720" height="720" loading="lazy"><span>Topos de bolo</span></div>
+    <div class="tile"><img src="img/lemb-bonecas.jpg" alt="Bonequinhas artesanais de vestido lilás" width="720" height="720" loading="lazy"><span>Bonequinhas</span></div>
+  </div>
+  <div class="wrap centro lembr-fim">
+    <p>Artesanato de Cálita Kelly, da <a href="https://www.instagram.com/astroarte_oficial/" target="_blank" rel="noopener">Astro Arte</a></p>
+    <a class="btn btn-zap zap" href="#" data-msg="Olá! Vim pelo site e quero saber das lembranças."><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>Perguntar sobre as lembranças</a>
   </div>
 </section>
 
