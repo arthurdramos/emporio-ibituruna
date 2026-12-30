@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emporioibituruna.com.br/sitemap.xml
